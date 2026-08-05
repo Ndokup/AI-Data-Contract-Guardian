@@ -1,32 +1,47 @@
 # AI Data Contract Guardian
 
-AI Data Contract Guardian is a cloud and AI-focused data engineering project designed to detect schema drift, data-quality failures, and upstream data changes.
+AI Data Contract Guardian is a data engineering project that monitors upstream datasets for schema changes and data-quality failures using versioned YAML data contracts.
 
-## Current Progress
+## Overview
 
-The project currently includes:
+The project ingests earthquake data from the USGS API, preserves the original API response, converts nested GeoJSON records into a structured tabular format, and validates the resulting dataset against defined schema and quality expectations.
+
+## Implemented Features
 
 - USGS earthquake API ingestion
-- Raw JSON data preservation
-- Nested JSON normalization using Python and pandas
+- Raw JSON response preservation
+- Nested GeoJSON normalization using Python and pandas
 - Parquet output generation
-- YAML-based data contracts
-- Schema validation
-- Missing and unexpected column detection
-- Data-quality validation
-- Duplicate checks
-- Null checks
+- Versioned YAML data contract
+- Missing-column detection
+- Unexpected-column detection
+- Primary-key duplicate validation
+- Required-field null validation
 - Numeric range validation
 - Allowed-value validation
+- Minimum record-count validation
+- Structured schema and data-quality validation results
 
-## Current Data Flow
+## Data Flow
 
-USGS API  
-? Raw JSON  
-? Normalized DataFrame  
-? Parquet  
-? YAML Data Contract  
-? Schema and Data-Quality Validation
+```text
+USGS Earthquake API
+        |
+        v
+Raw GeoJSON
+        |
+        v
+Normalized pandas DataFrame
+        |
+        v
+Parquet Dataset
+        |
+        v
+YAML Data Contract
+        |
+        v
+Schema and Data-Quality Validation
+```
 
 ## Technology Stack
 
@@ -37,17 +52,45 @@ USGS API
 - Requests
 - Pytest
 
-## Planned Enhancements
+## Project Structure
 
-- Unified validation pipeline
-- Rejected-record quarantine
-- Incident tracking
-- Schema-drift history
-- AI-generated incident explanations
-- AWS S3, Lambda, EventBridge, Glue, and Athena integration
-- Streamlit monitoring dashboard
-- CI/CD using GitHub Actions
+```text
+AI-Data-Contract-Guardian/
+├── contracts/
+│   └── usgs_earthquakes_v1.yaml
+├── scripts/
+│   ├── run_usgs_ingestion.py
+│   ├── test_quality_validation.py
+│   └── test_schema_validation.py
+├── src/
+│   ├── ingestion/
+│   └── validation/
+├── requirements.txt
+└── README.md
+```
 
-## Project Status
+## Run Locally
 
-This project is currently under active development.
+Create and activate a Python virtual environment, then install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the USGS ingestion:
+
+```bash
+python scripts/run_usgs_ingestion.py
+```
+
+Run schema validation:
+
+```bash
+python scripts/test_schema_validation.py
+```
+
+Run data-quality validation:
+
+```bash
+python scripts/test_quality_validation.py
+```
