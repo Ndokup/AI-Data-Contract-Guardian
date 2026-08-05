@@ -1,0 +1,65 @@
+dataset_name: usgs_earthquakes
+contract_version: "1.0"
+
+primary_key:
+  - earthquake_id
+
+columns:
+  earthquake_id:
+    type: string
+    nullable: false
+
+  event_time:
+    type: datetime
+    nullable: false
+
+  magnitude:
+    type: float
+    nullable: true
+    minimum: -2.0
+    maximum: 10.0
+
+  place:
+    type: string
+    nullable: true
+
+  event_type:
+    type: string
+    nullable: true
+
+  status:
+    type: string
+    nullable: true
+    allowed_values:
+      - automatic
+      - reviewed
+      - deleted
+
+  longitude:
+    type: float
+    nullable: false
+    minimum: -180
+    maximum: 180
+
+  latitude:
+    type: float
+    nullable: false
+    minimum: -90
+    maximum: 90
+
+  depth_km:
+    type: float
+    nullable: true
+
+  source_updated_at:
+    type: datetime
+    nullable: true
+
+  ingested_at:
+    type: datetime
+    nullable: false
+
+dataset_rules:
+  minimum_record_count: 1
+  maximum_duplicate_count: 0
+  allow_unexpected_columns: false

@@ -1,0 +1,7 @@
+requests
+pandas
+pyarrow
+PyYAML
+pandera
+python-dotenv
+pytest
